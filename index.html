@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSCI 5607 Project 1 - Interactive 2D Geometry</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .screenshot {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .screenshot img {
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .download-section {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .download-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 10px;
+        }
+        .download-button:hover {
+            background-color: #0056b3;
+        }
+        .features {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>CSCI 5607 Project 1</h1>
+        <h2>Interactive 2D Geometry</h2>
+        <p><strong>Student:</strong> Waleed Zaro</p>
+        <p><strong>Date:</strong> January 2025</p>
+    </div>
+
+    <div class="screenshot">
+        <h3>Program Screenshot</h3>
+        <img src="screenshot.png" alt="CSCI 5607 Project 1 - Interactive 2D Geometry Program Running">
+        <p><em>Interactive 2D geometry program showing texture mapping and transformation capabilities</em></p>
+    </div>
+
+    <div class="features">
+        <h3>Features Implemented</h3>
+        <ul>
+            <li><strong>Base Requirements:</strong> Click inside square to move, click corners to scale, click edges to rotate, press 'r' to reset</li>
+            <li><strong>Extra Credit:</strong> Press 't' to cycle textures (test.ppm → brick.ppm → goldy.ppm)</li>
+            <li><strong>Extra Credit:</strong> Press 's' to toggle between triangle and square shapes</li>
+            <li><strong>Console Output:</strong> Displays current mode, shape, and texture information</li>
+        </ul>
+    </div>
+
+    <h3>Development Challenges</h3>
+    <p>
+         The biggest issue I ran into was coming up with correct hit detection mathematics for the purpose of determining whether mouse clicks were over corners, edges, or interior of the shape. Earlier versions of the detection were inconsistent, especially if the shape was scaled or rotated. I had to deeply wade through the coordinate transforms and geometric measurement mathematics for accurate detection in each situation. In addition, giving a natural feel and smoothness for the actions of rotating and scaling involved multiple iterations and fine-tuning of the transformation mathematics. The switching of textures and the feature of switching the shape were undertaken as the extra credit work, which involved extending the already established codebase to handle multiple modes of rendering as well as state management.
+    </p>
+
+    <div class="download-section">
+        <h3>Download Project Files</h3>
+        <p>Complete project package including source code and Windows executable:</p>
+        <a href="CSCI5607_Project1_WaleedZaro.zip" class="download-button" download>
+            📁 Download Project (Windows)
+        </a>
+        <br>
+        <small>Contains: Source code (.cpp, .h files), Libraries (SDL3, OpenGL), Textures (.ppm files), Build script, and Working executable</small>
+    </div>
+
+    <h3>How to Run</h3>
+    <ol>
+        <li>Extract the zip file</li>
+        <li>Run <code>build.bat</code> to compile (optional - executable included)</li>
+        <li>Run <code>square.exe</code></li>
+    </ol>
+
+    <h3>System Requirements</h3>
+    <ul>
+        <li><strong>OS:</strong> Windows (tested on Windows 11)</li>
+        <li><strong>Graphics:</strong> OpenGL 3.2+ support</li>
+        <li><strong>Dependencies:</strong> All required libraries included in package</li>
+    </ul>
+</body>
+</html>
